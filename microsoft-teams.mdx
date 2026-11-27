@@ -1,41 +1,74 @@
 ---
 title: "Microsoft Teams"
-description: "Get WhiteWhale buying signal alerts delivered directly to your Microsoft Teams channels. Keep your sales team updated on account activity without leaving Teams."
+description: "Get WhiteWhale signal alerts in a shared Microsoft Teams channel using Microsoft Entra B2B direct connect."
 ---
 
-WhiteWhale can send signal alerts, account suggestions, and deal updates directly into your Microsoft Teams channels — so your reps get notified where they already work.
+Connecting WhiteWhale to Microsoft Teams gives each group of sellers one shared channel to receive and discuss daily alerts as they come in. Your reps still get these alerts individually by email. The Teams channel adds a single place where leadership and reps can see what's happening across your monitored accounts.
 
 <Info>
-  **Teams alerts are available on Enterprise plans.** To get set up, contact the WhiteWhale team at [hello@getwhitewhale.com](mailto:hello@getwhitewhale.com) and they'll walk you through the configuration.
+  **The Microsoft Teams integration is available on Scale and Enterprise plans only.** To upgrade or get set up, contact [hello@getwhitewhale.com](mailto:hello@getwhitewhale.com).
 </Info>
 
-## What you'll receive in Teams
+## Security and data flow
 
-Once connected, WhiteWhale delivers the same alerts as Slack — directly into the channel of your choice:
+WhiteWhale connects to your Microsoft tenant through Microsoft Entra B2B direct connect:
 
-- **Daily Signals** — new signal activity on your accounts, with the source, key details, and a link back to the platform or your CRM
-- **Assigned Accounts** — when a new account is assigned to a rep
-- **Recommended Accounts** — when Account Suggestions surfaces new matches
+```text
+Your tenant  <---- B2B direct connect ---->  WhiteWhale tenant
+```
 
-## Getting set up
+- **Ingress:** WhiteWhale only posts alert messages into the designated Teams channel.
+- **Egress:** WhiteWhale team members can view and access information only in the designated Teams channel.
+- **No tenant access:** WhiteWhale does not read or sync any directory information from your tenant.
+- **No elevated privileges:** WhiteWhale does not require Global Admin rights.
+- **Encryption:** All communication happens over TLS 1.3.
 
-Teams setup is handled by the WhiteWhale team. Reach out and they'll get your workspace connected.
+## Prerequisites
 
-<Card title="Contact WhiteWhale" icon="envelope" href="mailto:hello@getwhitewhale.com">
-  Email [hello@getwhitewhale.com](mailto:hello@getwhitewhale.com) to get Teams alerts configured for your account.
-</Card>
+- A WhiteWhale Scale or Enterprise plan
+- A Microsoft admin who can configure cross-tenant access settings in Microsoft Entra
 
-## After setup: turn on your notifications
+## Set up B2B direct connect
 
-Once your workspace is connected, each rep should go to **Settings** → **User Notifications** and enable the alerts they want to receive in Teams.
+You need to configure cross-tenant access for Microsoft Entra External ID B2B direct connect with WhiteWhale. These steps follow Microsoft's guide: [Collaborate with external participants in a shared channel](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect?view=o365-worldwide).
 
-At minimum, turn on **Daily Signals** and **Assigned Accounts** to get full value from the integration.
+<Steps>
+  <Step title="Add WhiteWhale's organization">
+    Follow Microsoft's instructions to [add an organization](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect?view=o365-worldwide#add-an-organization) using these values:
+
+    | Field | Value |
+    | --- | --- |
+    | **Domain** | `getbirddog.onmicrosoft.com` |
+    | **Tenant ID** | `5e64004e-d724-4de6-8f67-c64ef847995b` |
+
+    <Note>
+      The domain says BirdDog, not WhiteWhale. This is correct: WhiteWhale was previously named BirdDog, and the Microsoft tenant name hasn't been updated yet.
+    </Note>
+  </Step>
+  <Step title="Configure inbound settings">
+    [Configure inbound settings](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect?view=o365-worldwide#configure-inbound-settings) for the WhiteWhale organization so its users can be invited to your shared channels.
+  </Step>
+  <Step title="Configure outbound settings">
+    [Configure outbound settings](https://learn.microsoft.com/en-us/microsoft-365/solutions/collaborate-teams-direct-connect?view=o365-worldwide#configure-outbound-settings) for the WhiteWhale organization so your users can be invited to WhiteWhale's shared channels.
+  </Step>
+  <Step title="Tell your WhiteWhale contact">
+    Let your WhiteWhale contact know the connection has been created.
+  </Step>
+</Steps>
+
+## What happens next
+
+Once your organization has approved WhiteWhale for B2B direct connect, there's nothing else you need to do. WhiteWhale invites the users you designate to the direct connect channels it sets up for your team.
+
+## Support
+
+For help or security questions, contact [hello@getwhitewhale.com](mailto:hello@getwhitewhale.com).
 
 ## Related
 
 <CardGroup cols={2}>
   <Card title="Slack" icon="slack" href="/slack">
-    Set up signal alerts in Slack — available on all plans.
+    Set up signal alerts in Slack.
   </Card>
 
   <Card title="How to See All New Signals" icon="bell" href="/how-to-see-all-new-signals">
