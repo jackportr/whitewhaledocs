@@ -8,15 +8,15 @@ Connecting Salesforce keeps WhiteWhale data — scores, signals, and Why Now sum
 ## What the integration does
 
 - **Daily sync** — WhiteWhale pulls your accounts and opportunities from Salesforce each day and pushes updated scores, signals, and Why Now summaries back to the mapped fields
-- **Real-time updates** — when a new account is added or activated in WhiteWhale, it immediately syncs to Salesforce
+- **Real-time updates** — when a new account is added or monitored in WhiteWhale, it immediately syncs to Salesforce
 - **Deal context** — mapping your opportunities lets WhiteWhale surface different signals based on where each prospect is in your pipeline
 - **Activity Tracking** — sync activity on accounts in Salesforce back to WhiteWhale, so you always know which accounts need the most attention
 
 ## How to connect
 
 <Steps>
-  <Step title="Go to Settings">
-    Click **Settings** in the left nav, then navigate to **Integrations**.
+  <Step title="Go to Integrations">
+    Click **Integrations** in the left nav and find Salesforce.
   </Step>
   <Step title="Select Salesforce">
     Scroll to the Integrations module and click **Salesforce**.
@@ -49,7 +49,7 @@ If Salesforce shows as **connected but not mapped**, the account fields (and the
 To fix it, do one of these:
 
 - **Finish the one-click mapping** in the Salesforce setup flow.
-- **Map the fields yourself:** in WhiteWhale, go to **Settings** → **Salesforce** and complete the account mappings, plus the opportunity mappings if you use them. See the field reference below.
+- **Map the fields yourself:** in WhiteWhale, go to **Integrations** → **Salesforce** and complete the account mappings, plus the opportunity mappings if you use them. See the field reference below.
 
 ---
 
@@ -128,7 +128,7 @@ WhiteWhale identifies users by their company email address. To link WhiteWhale u
 ## How the sync works
 
 - **Daily sync window:** WhiteWhale runs at least one pull and push operation per day, keeping your Salesforce fields up to date automatically
-- **Real-time updates:** When a new account is added or activated in WhiteWhale, Salesforce is updated immediately
+- **Real-time updates:** When a new account is added or monitored in WhiteWhale, Salesforce is updated immediately
 - **First week:** Expect a higher sync frequency while the integration calibrates. Around 100 API calls per day is typical after the initial period.
 - **Read/write scope:** WhiteWhale only reads from the fields you map and only writes to the WhiteWhale-specific fields you create. It will not modify any other Salesforce data.
 
@@ -144,7 +144,7 @@ WhiteWhale connects via a Salesforce Connected App hosted within WhiteWhale's or
 - Perform requests at any time (`refresh_token`, `offline_access`)
 - Access unique user identifiers (`openid`)
 
-**To disconnect:** In WhiteWhale, go to **Settings**, find the connected Salesforce integration and click the **X** next to **Adjust Mappings**.
+**To disconnect:** In WhiteWhale, go to the **Integrations** page, find the connected Salesforce integration and click the **X** next to **Adjust Mappings**.
 
 **To also revoke the token in Salesforce:** Go to **Setup → Security → Connected Apps OAuth Usage** and revoke it there. You can also contact WhiteWhale and we'll delete all authentication data on request.
 

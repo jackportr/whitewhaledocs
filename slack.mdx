@@ -11,9 +11,9 @@ You can also receive alerts for account suggestions when new matches are found, 
 
 ## Step 1: Add the WhiteWhale app to your Slack channel
 
-During onboarding you'll be prompted to add the WhiteWhale app to your Slack workspace. Search for **WhiteWhale** in the Slack App Directory and add it to the channel where you want alerts to appear.
+Click **Integrations** in the left nav and connect Slack. During onboarding you'll also be prompted to add the WhiteWhale app to your Slack workspace. Search for **WhiteWhale** in the Slack App Directory and add it to the channel where you want alerts to appear.
 
-If you missed this during onboarding, you can add the app at any time from the Slack App Directory.
+If you missed this during onboarding, you can add the app at any time from the integrations page, and completing the Slack setup. 
 
 ## Step 2: Turn on your notifications
 
@@ -25,13 +25,10 @@ If you missed this during onboarding, you can add the app at any time from the S
     | Notification | Delivered via | What it does |
     | --- | --- | --- |
     | **Daily Signals** | Slack | Alerts for net-new signals found on your accounts. Turn this on. |
-    | **Deal or Revive** | Slack | Monitors closed-lost deals for new activity. Requires CRM connected. |
-    | **Assigned Accounts** | Slack \+ Email | Notifies you when an account is assigned to you. |
     | **Recommended Accounts** | Slack | Notifies you when new Account Suggestions are found. |
-    | **Pipeline Overview** | Email only | Weekly pipeline summary. Not delivered via Slack. |
-    | **Assignment Overview** | Email only | Assignment summary. Not delivered via Slack. |
+    | **Pipeline Overview** | Email only | Monthly pipeline summary. Not delivered via Slack. (Only available with full CRM connection) |
 
-    At minimum, enable **Daily Signals** and **Assigned Accounts** to get full value from the integration.
+    At minimum, enable **Daily Signals** get full value from the integration.
   </Step>
 </Steps>
 
@@ -44,11 +41,23 @@ To get tagged in Slack alerts so you receive notifications, you need to connect 
     In Slack, click your profile picture or name. In the profile panel that opens, click the **three-dot menu** (⋯) and select **Copy Member ID**.
   </Step>
   <Step title="Add it to WhiteWhale">
-    In WhiteWhale Settings, paste your Member ID into the Slack ID field and click **Save**.
+    On the WhiteWhale **Integrations** page, paste your Member ID into the Slack ID field and click **Save**.
   </Step>
 </Steps>
 
 Once saved, WhiteWhale will tag you directly in alerts for your accounts.
+
+## Change your alert channel
+
+Go to the **Integrations** page → **Slack & Teams**. Next to **Alert channel**, click **Change** and pick the channel you want alerts sent to. Your Slack Member ID field is in the same section.
+
+## How daily alerts are grouped
+
+**Daily Signals** arrive as one message per day in your alert channel, covering every account with new signals. WhiteWhale doesn't send a separate Slack message for each account, and there is no per-account alert setting.
+
+<Tip>
+  If you want an AI agent such as Claude to act on each account individually, don't have it read your Slack alerts. Connect the [WhiteWhale MCP](/mcp-claude-chat-gpt-etc) instead. Your agent then reads every account, signal and score straight from WhiteWhale.
+</Tip>
 
 ## Related
 

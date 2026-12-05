@@ -1,49 +1,57 @@
 ---
 title: "Roles & Permissions"
-description: "Understand what Super Admins and Members can see and do in WhiteWhale. Control who manages signals, assigns accounts, invites users, and views team-wide data."
+description: "Understand what Managers and Reps can see and do in WhiteWhale. Control who manages signals, sees recommendations, and views team-wide accounts."
 ---
 
-WhiteWhale has two roles: **Super Admin** and **Member**. Members can be further customized with optional viewer and admin permissions.
+WhiteWhale has two roles: **Manager** and **Rep**. Reps can be given extra permissions when you invite or edit them.
 
 ## Role overview
 
-| Permission | Super Admin | Member | Member \+ Admin | Member \+ Viewer |
-| --- | --- | --- | --- | --- |
-| See all team accounts | ✓ | ✗ | ✓ | ✗ |
-| See assigned accounts only | ✗ | ✓ | ✓ | ✓ |
-| View a specific user's accounts | ✗ | ✗ | ✓ | ✓ |
-| Edit signals | ✓ | ✗ | ✓ | ✗ |
-| Manage Account Suggestions | ✓ | ✗ | ✓ | ✗ |
-| Manage team members | ✓ | ✗ | ✓ | ✗ |
-| Assign accounts to other users | ✓ | ✗ | ✓ | ✗ |
+| Permission | Manager | Rep (default) | Rep + options |
+| --- | --- | --- | --- |
+| Work their own assigned accounts | ✓ | ✓ | ✓ |
+| See every account in the workspace | ✓ | ✗ | With **View all accounts** |
+| See specific teammates' accounts | ✓ | ✗ | With those teammates selected |
+| See account recommendations (suggestions) | ✓ always | ✓ (on by default) | Can be turned off |
+| Manage signals, labels and workspace settings | ✓ | ✗ | With **Admin access** |
+| Access the admin page | ✓ | ✗ | ✗ |
 
-## Super Admin
+<Info>
+  **Can't see the Signals page?** Only Managers and Reps with **Admin access** can manage signals. If you're a Rep, ask a Manager to turn on Admin access for you, or to assign accounts to you so you can work them.
+</Info>
 
-Super Admins have full visibility and control across the platform. They can see every account regardless of who it's assigned to, edit signals, manage Account Suggestions, and administer the team.
+## Manager
+
+Managers see all accounts across the team and can access the admin page. They always see account recommendations.
 
 **Best for:** Sales leadership, RevOps, go-to-market engineers, and anyone who needs a complete view of the team's book of business.
 
-## Member
+## Rep
 
-Members work their own list. By default they only see accounts assigned to them — they have no visibility into other reps' accounts.
+Reps own and work their assigned accounts. By default, a Rep only sees accounts assigned to them.
 
 **Best for:** Individual AEs and SDRs working their own territory.
 
-Members can be given two optional permissions when you add or edit them:
+When you invite or edit a Rep, you can set these extra permissions:
 
-**Admin access** — elevates a Member to have the same platform controls as a Super Admin, including signal editing, Suggestions management, and team administration. Use this for a team lead or senior rep who needs management access without a full Super Admin seat.
+| Option | What it does |
+| --- | --- |
+| **Recommendations** | Lets the Rep see account recommendations (suggestions found by your searches). On by default. |
+| **Admin access** | Lets the Rep manage signals, labels and workspace settings. |
+| **View all accounts** | Lets the Rep see every account in the workspace. |
+| **Specific teammates** | Under **View team accounts**, tick individual teammates so the Rep can see their accounts. |
 
-**Viewer access** — lets a Member see a specific user's accounts without being assigned to them. The viewer cannot edit or reassign those accounts — read-only visibility only.
+<Note>
+  When you edit an existing user, the account visibility setting may appear as **Can view accounts owned by**. It's the same setting as **View team accounts**.
+</Note>
 
 <AccordionGroup>
-  <Accordion title="When to use Viewer access">
-    Viewer access is designed for SDR/AE pairs and team structures where one person needs visibility into another's book without owning it.
+  <Accordion title="When to give a Rep access to teammates' accounts">
+    Use **View team accounts** when one person needs to see another person's book without owning it. Common setups:
 
-    Common setups:
-
-    - An SDR needs to see their paired AE's accounts to support outreach
-    - An SDR is working with multiple AEs and needs visibility across all of them
-    - A manager wants a rep to have read-only access to a specific territory for learning or handoff purposes
+    - An SDR needs to see their paired AE's accounts to support outreach. Tick that AE.
+    - An SDR works with several AEs. Tick each of them.
+    - A team lead needs to see everything without full Manager access. Tick **View all accounts**.
   </Accordion>
 </AccordionGroup>
 
@@ -51,18 +59,18 @@ Members can be given two optional permissions when you add or edit them:
 
 | If they are... | Give them... |
 | --- | --- |
-| A CRO, VP of Sales, or RevOps lead | Super Admin |
-| A go-to-market engineer or sales ops | Super Admin |
-| An AE working their own territory | Member |
-| An SDR working their own outreach | Member |
-| An SDR paired with an AE | Member \+ Viewer (of that AE) |
-| A team lead who needs to manage settings | Member \+ Admin |
+| A CRO, VP of Sales, or RevOps lead | Manager |
+| A go-to-market engineer or sales ops | Manager |
+| An AE working their own territory | Rep |
+| An SDR working their own outreach | Rep |
+| An SDR paired with an AE | Rep, with that AE ticked under **View team accounts** |
+| A team lead who manages signals and settings | Rep with **Admin access**, or Manager |
 
 ## Related
 
 <CardGroup cols={2}>
   <Card title="Adding Users" icon="user-plus" href="/adding-users">
-    Invite a new team member and assign their role.
+    Invite a new team member and choose their role.
   </Card>
 
   <Card title="Removing Users" icon="user-minus" href="/removing-users">

@@ -1,57 +1,46 @@
 ---
 title: "Adding Users"
-description: "Invite unlimited team members to WhiteWhale at no extra cost. Configure roles, permissions, and account visibility so every rep sees the right signals."
+description: "Invite unlimited team members to WhiteWhale at no extra cost. Choose Manager or Rep, and set what each Rep can see."
 ---
 
 <iframe src="https://www.loom.com/embed/7bd3f3a49eb54c759f3d96e17e7d9b84" title="How to Add Users in WhiteWhale" className="w-full aspect-video rounded-xl" frameBorder="0" allowFullScreen />
 
-## How to add a user
+## How to invite a team member
 
 <Steps>
   <Step title="Go to the Team page">
-    Click **Team** in the left nav.
+    Click **Team** in the left nav and open **Invite a team member**.
   </Step>
-  <Step title="Click Add User">
-    Enter the new user's name and email address.
+  <Step title="Enter their details">
+    Add their **Full name** and **Work email**.
   </Step>
-  <Step title="Select a role">
-    Choose between **Super Admin** or **Member**. See the role guide below.
+  <Step title="Choose a role">
+    - **Manager** — sees all accounts across the team and can access the admin page.
+    - **Rep** — owns and works their assigned accounts. You can set extra permissions below.
+  </Step>
+  <Step title="Set permissions (Reps only)">
+    - **Recommendations** — can see account recommendations. On by default. Managers always see recommendations.
+    - **Admin access** — can manage signals, labels and workspace settings.
+    - **View team accounts** — tick **View all accounts** to let them see every account in the workspace, or tick specific teammates to let them see those teammates' accounts.
   </Step>
   <Step title="Click Send Invite">
-    WhiteWhale will automatically send the user a login email with everything they need to get set up.
+    They'll receive an email invite to join your workspace.
   </Step>
 </Steps>
 
-## Roles
+## Which role to choose
 
-<AccordionGroup>
-  <Accordion title="Super Admin">
-    Super Admins can see all accounts across the entire platform, regardless of who they're assigned to. They can also edit signals and manage Account Suggestions.
-
-    **Best for:** Sales leadership, RevOps, go-to-market engineers, or anyone who needs a full view of the team's book of business.
-  </Accordion>
-
-  <Accordion title="Member">
-    Members only see accounts assigned to them. They work their own list without visibility into other reps' accounts by default.
-
-    **Best for:** Individual AEs and SDRs working their own territory.
-
-    Members can be further configured with two optional permissions:
-
-    - **Admin access** — grants the member elevated permissions within the platform
-    - **Viewer access** — lets the member view another specific user's accounts without being assigned to them. Useful for SDR/AE pairs where the SDR needs visibility into the AE's accounts, or for SDRs working multiple AEs at once.
-  </Accordion>
-</AccordionGroup>
-
-## Who gets which role
-
-| Role | Super Admin | Member |
+|  | Manager | Rep |
 | --- | --- | --- |
-| Sees all team accounts | ✓ | ✗ |
-| Sees only assigned accounts | — | ✓ |
-| Can edit signals | ✓ | ✗ |
-| Can manage Account Suggestions | ✓ | ✗ |
-| Can view another user's accounts | ✓ | ✓ (with viewer permission) |
+| Sees all team accounts | ✓ | With **View all accounts** |
+| Sees specific teammates' accounts | ✓ | With those teammates ticked |
+| Sees account recommendations | ✓ always | ✓ unless turned off |
+| Manages signals, labels and workspace settings | ✓ | With **Admin access** |
+| Accesses the admin page | ✓ | ✗ |
+
+<Tip>
+  If someone on your team can't see the searches, signals or accounts they expect, check their role first. A Rep without **View all accounts** only sees accounts assigned to them.
+</Tip>
 
 ## Related
 

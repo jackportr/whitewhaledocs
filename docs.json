@@ -33,6 +33,7 @@
           "adding-accounts",
           "archiving-accounts",
           "removing-accounts",
+          "exclusion-list",
           "account-allocation"
         ]
       },
