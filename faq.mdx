@@ -30,7 +30,27 @@ description: "Answers to the most common questions about WhiteWhale — signals,
   </Accordion>
 
   <Accordion title="What sources does WhiteWhale monitor?">
-    News articles, press releases, the company's website, job postings directly from the company's ATS (Greenhouse, Lever, Workday), earnings calls, earnings reports, and company social posts (LinkedIn). Sources are checked daily. See [How Signals Work](https://www.getwhitewhale.com/blog/what-is-a-sales-signal).
+    WhiteWhale's core signal sources are:
+
+    - News articles
+    - Press releases
+    - Industry journals
+    - The company's website
+    - Job postings, directly from the company's ATS (Greenhouse, Lever, Workday)
+    - Earnings calls
+    - Financial reports
+    - SEC filings
+    - Company LinkedIn posts
+
+    Sources are checked daily. See [How Signals Work](https://www.getwhitewhale.com/blog/what-is-a-sales-signal).
+  </Accordion>
+
+  <Accordion title="WhiteWhale added signals I didn't create. How?">
+    WhiteWhale uses AI (Claude) to suggest signals based on the **Business Context** and **Signal Context** in **Settings**. You can edit or delete any of them. See [Signal Library](/signal-library#how-whitewhale-generates-signals-for-you).
+  </Accordion>
+
+  <Accordion title="Why does one source show up under two signals?">
+    One job posting or article can answer more than one of your signals, for example a tool you're tracking and a role you're tracking. WhiteWhale shows it under each signal so every question you asked gets answered. It only sends you one alert per source, so you won't get duplicate alerts in Slack, email or webhooks for the same source.
   </Accordion>
 
   <Accordion title="My signal is still loading">
@@ -95,7 +115,7 @@ description: "Answers to the most common questions about WhiteWhale — signals,
 
 <AccordionGroup>
   <Accordion title="How do I see how many credits I have left?">
-    Go to **New Search** → **Upload a List**. It shows your current credit usage, how many more accounts you can add, and how many accounts you can archive to free up space. See [Credits & Billing](/credits-and-billing).
+    Go to **Settings** → **Billing & Usage**. You can also go to **New Search** → **Upload a List**, which shows your current credit usage, how many more accounts you can add, and how many accounts you can archive to free up space. See [Credits & Billing](/credits-and-billing).
   </Accordion>
 
   <Accordion title="What uses a credit?">
@@ -126,9 +146,25 @@ description: "Answers to the most common questions about WhiteWhale — signals,
     Your credit limit resets every month. If you need more accounts before the reset:
 
     1. **Free up space** — archive or delete accounts you're no longer working
-    2. **Upgrade your plan** — go to **Settings** → **Manage License** to move to a higher tier
+    2. **Upgrade your plan** — go to **Settings** → **Billing & Usage** to move to a higher tier
 
     See [Credits & Billing](/credits-and-billing).
+  </Accordion>
+
+  <Accordion title="How do I block existing customers from showing up?">
+    Go to **Settings** and upload them as an **exclusion list**. Don't upload them through **New Search** → **Upload a List**, because that adds them as monitored accounts and uses your credits.
+  </Accordion>
+
+  <Accordion title="My account signals are locked">
+    Those accounts are suggestions (shown in orange). Suggestions are free previews of accounts that matched your search and have your signals. Accept or activate them to unlock the full signal details. You can select many at once with the checkboxes. See [Activating & Assigning](/assign-suggestions-round-robin-etc).
+  </Accordion>
+
+  <Accordion title="I deleted accounts by mistake">
+    Deleted accounts can't be restored. Upload the domains again from **New Search** → **Upload a List**. If that would take you over your credits, message the WhiteWhale team in the support chat and we can reset your credits. See [Removing Accounts](/removing-accounts).
+  </Accordion>
+
+  <Accordion title="I don't see a Remove button, only Reject">
+    That account is a suggestion, not a monitored account. Use **Reject** or **Not a fit** to clear it. It doesn't use a credit. See [Removing Accounts](/removing-accounts).
   </Accordion>
 
   <Accordion title="An account has the wrong domain">
@@ -175,6 +211,14 @@ description: "Answers to the most common questions about WhiteWhale — signals,
     Stick to **Any Match** (light purple) unless you have one specific characteristic that's a hard requirement.
 
     See [Adjusting Your Suggestions](/adjusting-your-suggestions).
+  </Accordion>
+
+  <Accordion title="I ran a search. Where do the accounts show up?">
+    In two places. **Today** is a feed of the newest signals across all your searches. The **Accounts** page shows the accounts from each search: open the search to see only its accounts.
+  </Accordion>
+
+  <Accordion title="I'm getting suggestions outside my territory">
+    Edit the search and set the location filter to exactly what you cover. If you only cover certain states, type those states in rather than selecting a whole country. WhiteWhale only knows your territory from the filters you set. If you already have a territory account list, upload it with **New Search** → **Upload a List**. See [Improving Searches](/adjusting-your-suggestions).
   </Accordion>
 
   <Accordion title="I'm getting suggestions that aren't a good fit">
@@ -236,7 +280,7 @@ description: "Answers to the most common questions about WhiteWhale — signals,
   </Accordion>
 
   <Accordion title="What's a good score?">
-    Most workable accounts score between 15 and 50. Scores above 50 are strong. Scores above 70 are rare — they'd require multiple high-ranked signals firing simultaneously. Don't anchor to a fixed number; spend a week clicking through your accounts and you'll develop a feel for what "good" looks like for your signal set.
+    A good score is typically 20–30. Scores of 30–50 are very strong, and scores above 50 are rare — they'd require multiple high-ranked signals firing at the same time. Don't anchor to a fixed number; spend a week clicking through your accounts and you'll develop a feel for what "good" looks like for your signal set.
   </Accordion>
 
   <Accordion title="Why did an account's score change?">
@@ -261,8 +305,16 @@ description: "Answers to the most common questions about WhiteWhale — signals,
     Go to **Settings** and enter your **Slack Member ID**. To find it: in Slack, click your profile → three-dot menu (⋯) → **Copy Member ID**. Paste it into WhiteWhale and save.
   </Accordion>
 
+  <Accordion title="What does the Copy to Claude, ChatGPT or Gemini button do?">
+    It opens that tool's website and copies all the account's context to your clipboard, so you can paste it into a new chat. The better option is to connect the [MCP](/mcp-claude-chat-gpt-etc), so your AI agent can read your WhiteWhale data directly.
+  </Accordion>
+
   <Accordion title="I want to change which AI tool opens (Claude, Gemini, ChatGPT)">
     Go to **Settings** and change the default AI option to whichever tool you prefer.
+  </Accordion>
+
+  <Accordion title="Can I get a separate Slack message for each account?">
+    Not at the moment. Daily Signals come as one message per day covering all accounts with new signals. If you want an AI agent to act on each account individually, connect the [MCP](/mcp-claude-chat-gpt-etc) instead of having it read Slack. See [Slack](/slack).
   </Accordion>
 </AccordionGroup>
 
@@ -297,6 +349,10 @@ description: "Answers to the most common questions about WhiteWhale — signals,
 
   <Accordion title="How do I connect WhiteWhale to Claude?">
     The fastest way: go to Claude → **Settings** → **Connectors** → **Custom Connectors** → add `https://app.getwhitewhale.com/mcp`. Then start a new chat and give Claude your API key and email. See [Claude MCP](/mcp-claude-chat-gpt-etc) for the full setup guide.
+  </Accordion>
+
+  <Accordion title="How do I run a backtest on my closed-won deals?">
+    Map your CRM deal fields in the HubSpot or Salesforce integration and the backtest runs automatically. It can take a few days if you have a lot of deals. If you'd rather not map your deals, ask the WhiteWhale team in the support chat for the list of fields we need in a CSV. See [HubSpot](/hub-spot) or [Salesforce](/salesforce).
   </Accordion>
 
   <Accordion title="Where do I find my API key?">
@@ -344,9 +400,17 @@ description: "Answers to the most common questions about WhiteWhale — signals,
 
 <AccordionGroup>
   <Accordion title="How do I upgrade, downgrade, or cancel my plan?">
-    Go to **Settings** → **Manage License**. If you are the account owner (the person who signed up with their email in Stripe or Lemon Squeezy), you'll have direct access to change, upgrade, or cancel.
+    Go to **Settings** → **Billing & Usage**. If you are the account owner (the person who signed up with their email in Stripe or Lemon Squeezy), you'll have direct access to change, upgrade, or cancel.
 
     If you're not the owner, either ask the owner to make the change or check your email for a link to view the Stripe subscription. The manage license section also shows the support email at the bottom.
+  </Accordion>
+
+  <Accordion title="My upgrade didn't go through or my card was declined">
+    Message the WhiteWhale team in the support chat. We can apply the upgrade on our end and help you update your card.
+  </Accordion>
+
+  <Accordion title="I want my own separate WhiteWhale account">
+    Go to [getwhitewhale.com](https://www.getwhitewhale.com), click **See Your Signals** and follow the setup. If you're already a user on another team's workspace with the same email, ask the WhiteWhale team in the support chat to remove you from that team first.
   </Accordion>
 
   <Accordion title="Do you offer trials?">
