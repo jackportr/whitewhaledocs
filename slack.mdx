@@ -50,6 +50,18 @@ To get tagged in Slack alerts so you receive notifications, you need to connect 
 
 Once saved, WhiteWhale will tag you directly in alerts for your accounts.
 
+## Change your alert channel
+
+Go to **Settings** → **Slack & Teams**. Next to **Alert channel**, click **Change** and pick the channel you want alerts sent to. Your Slack Member ID field is in the same section.
+
+## How daily alerts are grouped
+
+**Daily Signals** arrive as one message per day in your alert channel, covering every account with new signals. WhiteWhale doesn't send a separate Slack message for each account, and there is no per-account alert setting.
+
+<Tip>
+  If you want an AI agent such as Claude to act on each account individually, don't have it read your Slack alerts. Connect the [WhiteWhale MCP](/mcp-claude-chat-gpt-etc) instead. Your agent then reads every account, signal and score straight from WhiteWhale.
+</Tip>
+
 ## Related
 
 <CardGroup cols={2}>
