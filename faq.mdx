@@ -265,6 +265,14 @@ description: "Answers to the most common questions about WhiteWhale — signals,
     If accounts were assigned unexpectedly, check who created the search they came from and who it was assigned to. See [Account Allocation](/account-allocation).
   </Accordion>
 
+  <Accordion title="What happens when I delete a search?">
+    Suggestions the search found that you haven't monitored are deleted. Monitored accounts stay and keep being monitored. Deleting a search doesn't change your credits, and a deleted search can't be restored — you'd need to set it up again. See [Setting Up Searches](/setting-up-account-suggestions#deleting-a-search).
+  </Accordion>
+
+  <Accordion title="Can we have more than one ICP?">
+    Each customer has one ICP (one signal list) that the whole team shares. Multiple ICPs are available on the Enterprise plan.
+  </Accordion>
+
   <Accordion title="Can I assign suggestions to specific reps?">
     Yes. Select accounts using the checkboxes and click **Monitor**. You can assign them to one person or round-robin across your team. See [Monitoring & Assigning](/assign-suggestions-round-robin-etc).
   </Accordion>
@@ -365,20 +373,22 @@ description: "Answers to the most common questions about WhiteWhale — signals,
 ## Team & Permissions
 
 <AccordionGroup>
-  <Accordion title="What's the difference between Super Admin and Member?">
-    **Super Admins** can see all accounts across the platform, edit signals, manage Account Suggestions, and administer the team.
+  <Accordion title="What's the difference between Manager and Rep?">
+    **Managers** see all accounts across the team, can access the admin page, and always see account recommendations.
 
-    **Members** can only see accounts assigned to them. They can optionally be given viewer access to see another user's accounts, or admin access for elevated permissions.
+    **Reps** own and work their assigned accounts. You can give a Rep extra permissions: **Recommendations**, **Admin access** (manage signals, labels and workspace settings), and **View team accounts** (all accounts or specific teammates).
 
     See [Roles & Permissions](/roles-and-permissions).
   </Accordion>
 
   <Accordion title="Can an SDR see their AE's accounts?">
-    Yes. Give the SDR **Viewer** access to the AE. They'll have read-only visibility — signals and account data, but can't reassign or edit. See [Adding Users](/adding-users).
+    Yes. Make the SDR a **Rep** and, under **View team accounts**, tick the AE. The SDR can then see that AE's accounts. See [Adding Users](/adding-users).
   </Accordion>
 
   <Accordion title="A team member can't see certain accounts">
-    They're most likely a **Member** without viewer access. Members only see accounts assigned to them by default. Either make them a viewer of the relevant user's accounts, or make them a Super Admin if they need full visibility. See [Roles & Permissions](/roles-and-permissions).
+    They're most likely a **Rep** without **View all accounts**. Reps only see accounts assigned to them by default. Edit the user and tick **View all accounts** or the specific teammates whose accounts they need, or make them a **Manager** if they need full visibility. See [Roles & Permissions](/roles-and-permissions).
+
+    If they're already a Manager, or a Rep with **View all accounts**, and still can't see your searches, signals or accounts, message the WhiteWhale team in the support chat so we can check their account.
   </Accordion>
 
   <Accordion title="What happens to accounts when I remove a user?">
