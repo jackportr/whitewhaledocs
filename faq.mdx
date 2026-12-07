@@ -363,6 +363,14 @@ description: "Answers to the most common questions about WhiteWhale — signals,
     Map your CRM deal fields in the HubSpot or Salesforce integration and the backtest runs automatically. It can take a few days if you have a lot of deals. If you'd rather not map your deals, ask the WhiteWhale team in the support chat for the list of fields we need in a CSV. See [HubSpot](/hub-spot) or [Salesforce](/salesforce).
   </Accordion>
 
+  <Accordion title="How do I send accounts to my webhook? Can I trigger it by tag?">
+    Webhooks fire automatically when a daily signal is found. You can also send accounts yourself: select them on the **Accounts** page and click **Push to** → **Webhook**. This option only appears once a webhook is connected. Webhooks aren't triggered by tags, but you can filter the Accounts page by a tag, select those accounts, and push them. See [Webhooks](/webhooks).
+  </Accordion>
+
+  <Accordion title="Do webhooks include contacts?">
+    Yes, when a daily signal fires: the `account.signal` webhook includes the contacts found at that account. Accounts pushed manually with **Push to** → **Webhook** don't include contacts yet. You can always get contacts with `GET /v1/get_account_contacts` or through the MCP. See [Webhooks](/webhooks#contacts-in-webhooks).
+  </Accordion>
+
   <Accordion title="Where do I find my API key?">
     Go to the **Integrations** page → **API & Webhooks** → click **Generate API Key**. The key is shared across your whole team. See [API Reference](/api-reference).
   </Accordion>

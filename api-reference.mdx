@@ -122,6 +122,10 @@ The API key is **shared across your whole team** — one key per WhiteWhale inst
     | `icp` | string | — | ICP to apply changes to. Default: `Master` |
   </Accordion>
 
+  <Accordion title="GET /v1/get_account_contacts — Get contacts at an account">
+    Returns the contacts WhiteWhale found at an account, based on the contact titles in **Settings** → **Contacts**. You must supply the `account_id`. This endpoint is also available through the MCP. See [Setting Up Contacts](/contacts-overview).
+  </Accordion>
+
   <Accordion title="POST /v1/normalize_accounts — Validate and normalize domains">
     Pass in a list of raw URLs and get back the normalized domains as WhiteWhale will store them. Useful for validating your input before uploading.
 

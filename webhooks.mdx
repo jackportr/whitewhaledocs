@@ -2,7 +2,7 @@
 title: "Webhooks"
 ---
 
-WhiteWhale can POST events to any URL you specify whenever a signal fires or an account is added from suggestions. Use webhooks to pipe data into Clay, trigger automations, update internal tools, or build custom CRM integrations.
+WhiteWhale can POST events to any URL you specify whenever a signal fires or an account is added, and you can push accounts to it manually at any time. Use webhooks to pipe data into Clay, trigger automations, update internal tools, or build custom CRM integrations.
 
 ## Setup
 
@@ -21,6 +21,37 @@ curl -X POST https://app.getwhitewhale.com/v1/set_webhook \
 ```
 
 One webhook URL per account. The same endpoint receives all event types.
+
+---
+
+## Sending accounts to your webhook manually
+
+You don't have to wait for a new signal. You can push accounts to your webhook yourself:
+
+<Steps>
+  <Step title="Select accounts">
+    On the **Accounts** page, select the accounts you want to send using the checkboxes.
+  </Step>
+  <Step title="Click Push to → Webhook">
+    Click **Push to** and choose **Webhook**.
+  </Step>
+</Steps>
+
+<Note>
+  **Push to → Webhook only appears once you have a webhook connected.** Set one up first (see Setup above).
+</Note>
+
+<Tip>
+  **Webhooks aren't triggered by tags.** To send only accounts with a certain tag, filter the Accounts page by that tag, select the accounts, then use **Push to → Webhook**.
+</Tip>
+
+---
+
+## Contacts in webhooks
+
+When a daily signal fires, the `account.signal` webhook includes the contacts WhiteWhale found at that account. Accounts sent manually with **Push to → Webhook** don't include contacts yet.
+
+You can also get the contacts for any account through the API with `GET /v1/get_account_contacts`, or by asking your AI agent through the [MCP](/mcp-claude-chat-gpt-etc). See [Setting Up Contacts](/contacts-overview).
 
 ---
 
