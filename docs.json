@@ -138,5 +138,10 @@
       "destination": "/api-reference",
       "permanent": true
     }
-  ]
+  ],
+  "footer": {
+    "socials": {
+      "linkedin": "https://www.linkedin.com/company/whitewhale-ai"
+    }
+  }
 }
