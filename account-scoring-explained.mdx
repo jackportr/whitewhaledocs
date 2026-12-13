@@ -5,13 +5,19 @@ description: "Understand how WhiteWhale scores accounts and what a good score ac
 
 <iframe src="https://www.loom.com/embed/ed0cae56e2f74ebe893cb1a140a5803a" title="Account Scoring Explained in WhiteWhale" className="w-full aspect-video rounded-xl" frameBorder="0" allowFullScreen />
 
-Every account in WhiteWhale gets a score from 0 to 100. The score tells you how recent and how relevant the signal activity is on that account — and by extension, how worth your time it is right now.
+Every account in WhiteWhale gets a score from 0 to 100. The score tells you how many signals an account has and how recent they are. Temperature (hot, warm, cold) is the separate view that focuses on recency.
 
 ## What the score actually means
 
-The score is a proxy for signal density and recency. A higher score means more of your signals have fired recently, and that those signals are higher priority.
+The score mostly reflects **how many signals** an account has, weighted by how recent and how high-ranked each one is. Every signal adds points:
 
-A perfect score of 100 would mean every single one of your signals fired on that account in the last 30 days simultaneously. In practice, that's nearly impossible — it would require a company to have a new CRO, be hiring for five different roles, shift their go-to-market motion, and hit every other signal you track all at the same time.
+- A **High-ranked signal that fired very recently** is worth about **10–15 points**
+- **Older High-ranked signals** are worth less, and keep losing value as they age
+- **Normal and Low-ranked signals** are worth less than High-ranked ones
+
+Because points add up, an account with a lot of older signals can still have a high score, even if nothing has happened recently. To see how recent the activity is, check the account's temperature (see [Score and temperature](#score-and-temperature)).
+
+Reaching 100 would take a large number of very recent High-ranked signals on the same account at once, which almost never happens.
 
 Most workable accounts score between 15 and 50, and very few ever score above 70. That's completely normal and expected.
 
@@ -30,16 +36,28 @@ Most workable accounts score between 15 and 50, and very few ever score above 70
 
 ## Score and temperature
 
-Score and temperature are related. Temperature is a simple version of the score: it lets you quickly see which accounts have your highest-rated signals, shown as **hot** or **warm**. Use temperature to scan your list at a glance, and the score when you want to compare accounts more precisely.
+Score and temperature measure different things:
+
+- **Score** shows how much signal activity an account has overall: mainly how many signals, with recent and High-ranked ones counting more.
+- **Temperature** focuses on recency:
+
+| Temperature | When an account gets it |
+| --- | --- |
+| **Hot** | At least one High-ranked (green) signal in the last 90 days |
+| **Warm** | One High-ranked (green) signal in the last 6 months, or two Normal-ranked (blue) signals in the last 3 months |
+| **Cold** | Anything else |
+
+So an account can have a high score and still be cold. That usually means it has a lot of signals, but none of them are recent enough to make it hot or warm. Use temperature to find accounts with something happening right now, and the score to see which accounts have the most activity overall.
 
 ## What drives the score up
 
-Two things push a score higher:
+Three things push a score higher:
 
-- **Recency** — signals that fired in the last 30 days count more than older ones
-- **Signal rank** — High-ranked signals contribute more to the score than Low-ranked ones
+- **Number of signals** — every signal adds points, so more signals means a higher score
+- **Recency** — a recent signal is worth more than an older one
+- **Signal rank** — High-ranked signals are worth more than Normal or Low-ranked ones
 
-An account with one High-ranked signal that fired yesterday will outscore an account with five Low-ranked signals that fired six months ago.
+A single very recent High-ranked signal adds about 10–15 points on its own.
 
 ## What the score is not
 

@@ -20,24 +20,26 @@ Account Suggestions is one of the most powerful features in WhiteWhale. It searc
   <Step title="Name your search">
     Give it a descriptive name — for example, _Building Outbound_ or _New CROs in SaaS_.
   </Step>
-  <Step title="Select your signals">
-    Choose which signals you want accounts to match. Each signal can be set to **Any Match** (light purple — the default) or **Must Have** (requires every account to have that signal).
-
-    <Warning>
-      Avoid using Must Have on more than one signal. If you require five signals, an account needs all five to show up — which almost never happens. Stick to Any Match unless you're narrowing by a single defining characteristic like "uses usage-based pricing."
-    </Warning>
-  </Step>
   <Step title="Set your filters">
-    Configure the remaining parameters:
+    A search has four filters:
 
-    - **Time range** — how recent signals need to be (e.g., within the last year)
-    - **Company size** — employee count range that fits your ICP
-    - **Industry** — one or more industries you typically sell into. These are the same industries listed on LinkedIn.
+    - **Employee count** — the company size range that fits your ICP
     - **Location** — countries or US states
+    - **Industry** — one or more industries you typically sell into. These are the same industries listed on LinkedIn.
+    - **Required signals** (optional, advanced) — accounts must have at least one of the signals you select (it's an OR, not an AND)
+
+    There is no time range or lookback filter on a search.
 
     <Tip>
       If you cover a specific territory, select those states or locations instead of the whole United States. WhiteWhale only knows your territory if you set it here.
     </Tip>
+  </Step>
+  <Step title="Leave required signals off (in most cases)">
+    Requiring signals is an advanced feature and is not recommended for most searches. Leave it off and WhiteWhale will match accounts on any of your signals.
+
+    <Warning>
+      Only require signals when you're looking for companies that use a certain tool (for example, "uses Salesforce"). If you select more than one, an account needs just one of them to show up, not all of them.
+    </Warning>
   </Step>
   <Step title="Review the estimate">
     WhiteWhale will show you the total number of companies that fit your filters. This is how many records it will search through for your signals.
@@ -102,8 +104,8 @@ Hover over the search name and you'll see a dot with a minus icon appear. Click 
     If your search is scanning 800,000 records, it will take days or weeks to work through them all. Results will trickle in slowly. Narrow your filters — tighten industry, location, or company size — to bring the number down to a more manageable range. Running fewer searches at once also helps each one move faster.
   </Accordion>
 
-  <Accordion title="Too many Must Have signals">
-    If you set multiple signals to Must Have, an account needs every single one to appear. Four out of five won't cut it. This is the most common reason for zero or near-zero results. Switch to Any Match and results will increase significantly.
+  <Accordion title="Required signals limiting results">
+    Required signals narrow the search to accounts that already have at least one of the selected signals. If results are thin, turn required signals off unless you're specifically looking for companies that use a certain tool.
   </Accordion>
 
   <Accordion title="Getting zero results">

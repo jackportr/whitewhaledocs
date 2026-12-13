@@ -94,6 +94,12 @@ description: "Answers to the most common questions about WhiteWhale — signals,
 ## Accounts & Credits
 
 <AccordionGroup>
+  <Accordion title="How many licenses or seats do we have?">
+    Every plan includes **unlimited users**, so you can invite as many teammates as you like at no extra cost. Go to **Team** → **Add User**. See [Adding Users](/adding-users).
+
+    Your plan's limit is on **credits**, which control how many accounts WhiteWhale monitors, not how many people can log in. See [Credits & Billing](/credits-and-billing).
+  </Accordion>
+
   <Accordion title="How do I see how many credits I have left?">
     Go to **New Search** → **Upload a List**. It shows your current credit usage, how many more accounts you can add, and how many accounts you can archive to free up space. See [Credits & Billing](/credits-and-billing).
   </Accordion>
@@ -171,10 +177,10 @@ description: "Answers to the most common questions about WhiteWhale — signals,
     **4. Are your signals too rare?** If your signals are extremely specific, even a large pool won't return results. Broaden the signal or check if it fires on any existing accounts first.
   </Accordion>
 
-  <Accordion title="Too many Must Have signals">
-    If you require multiple signals as Must Have, every account needs all of them simultaneously. Four out of five won't show up. Also make sure your Must Have signals logically co-exist — requiring both VC funding and PE investment doesn't make practical sense.
+  <Accordion title="Should I use required signals in a search?">
+    Usually not. Required signals are an advanced setting that limits the search to accounts that already have at least one of the selected signals (it's an OR, not an AND). Only use them when you're looking for companies that use a certain tool.
 
-    Stick to **Any Match** (light purple) unless you have one specific characteristic that's a hard requirement.
+    A search's filters are employee count, location, industry and required signals. There is no time range or lookback filter on a search.
 
     See [Adjusting Your Suggestions](/adjusting-your-suggestions).
   </Accordion>
@@ -182,7 +188,7 @@ description: "Answers to the most common questions about WhiteWhale — signals,
   <Accordion title="I'm getting suggestions that aren't a good fit">
     Click the **X** on bad suggestions to reject them and provide feedback (too big, too small, wrong industry). WhiteWhale will prompt you to edit the search filters directly.
 
-    If you're rejecting a lot, check your firmographic filters first — geography, industry, and employee count are the most common culprits. Then consider adding a characteristic signal as a **Must Have** to define a hard ICP requirement.
+    If you're rejecting a lot, check your firmographic filters first — geography, industry, and employee count are the most common culprits.
 
     See [Adjusting Your Suggestions](/adjusting-your-suggestions).
   </Accordion>
@@ -242,15 +248,21 @@ description: "Answers to the most common questions about WhiteWhale — signals,
 
 <AccordionGroup>
   <Accordion title="What does the account score mean?">
-    The score (0–100) reflects how much recent, high-ranked signal activity an account has. It's a prioritization tool — use it to decide which accounts to work first. See [Account Scoring Explained](/account-scoring-explained).
+    The score (0–100) mainly reflects how many signals an account has, with recent and High-ranked signals counting more. A very recent High-ranked signal adds about 10–15 points, and older signals add less. It's a prioritization tool — use it to decide which accounts to work first. See [Account Scoring Explained](/account-scoring-explained).
   </Accordion>
 
   <Accordion title="What's a good score?">
-    Most workable accounts score between 15 and 50. Scores above 50 are strong. Scores above 70 are rare — they'd require multiple high-ranked signals firing simultaneously. Don't anchor to a fixed number; spend a week clicking through your accounts and you'll develop a feel for what "good" looks like for your signal set.
+    Most workable accounts score between 15 and 50. Scores above 50 are strong. Scores above 70 are rare — they'd take a lot of signals, many of them recent and High-ranked. Don't anchor to a fixed number; spend a week clicking through your accounts and you'll develop a feel for what "good" looks like for your signal set.
   </Accordion>
 
   <Accordion title="What's the difference between temperature and score?">
-    They're related. Temperature is a simple version of the score: it lets you quickly see which accounts have your highest-rated signals, shown as **hot** or **warm**. See [Score and temperature](/account-scoring-explained#score-and-temperature).
+    The **score** shows how many signals an account has overall. **Temperature** focuses on recency:
+
+    - **Hot** — at least one High-ranked (green) signal in the last 90 days
+    - **Warm** — one High-ranked (green) signal in the last 6 months, or two Normal-ranked (blue) signals in the last 3 months
+    - **Cold** — anything else
+
+    So an account can have a high score and still be cold: it has a lot of signals, but none recent enough to make it hot or warm. See [Score and temperature](/account-scoring-explained#score-and-temperature).
   </Accordion>
 
   <Accordion title="Why did an account's score change?">
