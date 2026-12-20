@@ -153,48 +153,44 @@ and add this customer proof point: [PASTE CASE STUDY OR STAT]
 
 ## Workflow 3: Auto-Create CRM Tasks When Signals Fire (HubSpot)
 
-**What it does:** When a WhiteWhale signal fires, a task is automatically created in HubSpot and assigned to the account owner — with the signal details, Why Now, and source included in the task description. Reps see the task in their HubSpot queue and know exactly what to do.
+**What it does:** When a WhiteWhale signal fires, HubSpot receives the signal data through a webhook and runs a workflow. The most common use is creating a task for the account owner with the Why Now, signals, and a link to the sources. Reps see the task in their HubSpot queue and know exactly what to do.
 
-**Tools needed:** WhiteWhale webhook, HubSpot Workflows (Operations Hub Professional or Enterprise)
+**Tools needed:** WhiteWhale webhook, HubSpot Workflows (Professional or Enterprise in Marketing Hub, Sales Hub, Service Hub, Data Hub, or Smart CRM)
 
 ### How it works
 
 ```text
 WhiteWhale signal fires
-    → Webhook sends payload to HubSpot workflow
-    → HubSpot creates a task on the matching company
-    → Task assigned to the account owner with signal context
-    → Rep sees task in their HubSpot queue
+    → Webhook sends the signal data to HubSpot
+    → HubSpot workflow is triggered
+    → Workflow creates a task, alerts a rep, updates the account, and more
 ```
 
 ### Setup
 
 <Steps>
-  <Step title="Create a HubSpot workflow with a webhook trigger">
-    In HubSpot, go to **Automation → Workflows** and create a new workflow. Add a **Send a webhook** action (under Data ops). Set the method to **POST** and paste your WhiteWhale webhook URL.
+  <Step title="Create a new workflow">
+    In HubSpot, go to **Automation** → **Workflows** → **Create** → **From scratch**.
+  </Step>
+  <Step title="Set up the webhook trigger">
+    For the trigger, go to **Custom Events** → **Add Event** → **Create Event** → **Create Custom Event** → **Setup Webhooks**.
 
-    For a full walkthrough of setting up webhook-triggered workflows in HubSpot, watch this guide: [HubSpot Webhook Workflows →](https://www.youtube.com/watch?v=gyHk8bVt1pE)
+    Copy the webhook URL. Then go to WhiteWhale, open the **Integrations** page, paste the URL into the **Webhook** field, and select **Test**. This sends a test event to HubSpot.
   </Step>
-  <Step title="Register the webhook in WhiteWhale">
-    Go to **Settings** → **API & Webhooks** → paste the HubSpot webhook URL and save. WhiteWhale will now POST signal events directly to your HubSpot workflow every morning when signals fire.
+  <Step title="Use the webhook as your trigger">
+    Go back to the workflow. The webhook now shows up with all the WhiteWhale signal data, so you can use it to trigger the workflow and use its fields in any action.
   </Step>
-  <Step title="Test the webhook">
-    In WhiteWhale, go to **Settings** → **Test Webhook** and send a test payload. Confirm it arrives in your HubSpot workflow and triggers correctly.
+  <Step title="Filter to the accounts you care about (optional)">
+    Add a filter so the workflow only runs on the accounts you want, such as your tier 2 accounts.
   </Step>
-  <Step title="Build the task creation action">
-    In your HubSpot workflow, add a **Create Task** action after the webhook trigger. Map the fields from the WhiteWhale payload:
-
-    | HubSpot task field | WhiteWhale source |
-    | --- | --- |
-    | Subject | `Signal: {signal_name} — {account}` |
-    | Body | `Why Now: {why_now}\n\nSource: {article_summary.headline}\n{source}` |
-    | Associated company | Match using `crm_account_id` or search by `account` domain |
-    | Assigned to | Match using `owner_email` |
-    | Due date | Today \+ 1 day |
-    | Priority | High |
-    | Type | To-do |
+  <Step title="Create the task">
+    Add a **Create task** action. Put the WhiteWhale Description, Signals, and Link in the task notes, and assign the task to the company owner.
   </Step>
 </Steps>
+
+<Tip>
+  For a full list of the fields WhiteWhale sends, such as `signal_name`, `why_now`, `source`, and `owner_email`, see [Webhooks](/webhooks).
+</Tip>
 
 ### What the rep sees
 
@@ -207,6 +203,36 @@ A task appears in their HubSpot queue:
 > Source: TechCrunch — Acme Corp Appoints New Chief Revenue Officer [https://techcrunch.com/](https://techcrunch.com/)...
 
 The rep opens the task, reads the Why Now, and reaches out — without ever logging into WhiteWhale.
+
+### More ways to use this workflow
+
+Once the webhook trigger is set up, you can add any HubSpot action to it. Here are some ideas:
+
+<AccordionGroup>
+  <Accordion title="Create a task when a new signal is found">
+    Add a **Create task** action with the Why Now, signals, and source link in the notes, assigned to the company owner. This is the setup above.
+  </Accordion>
+
+  <Accordion title="Send alerts to a specific rep">
+    Add a **Branch** based on the signal name. For example, send upsell and renewal signals to your customer success team and everything else to the account owner. Use **Send internal email notification** or **Send in-app notification** so the rep hears about it right away.
+  </Accordion>
+
+  <Accordion title="Change the priority of the account">
+    Add an **Edit record** action to update a company property, such as priority, lead status, or tier, when a high-priority signal fires. Reps can then sort their views by what's hot right now.
+  </Accordion>
+
+  <Accordion title="Draft messages">
+    Use the Why Now and signal details to draft a first-touch email. Add the draft to the task notes, or use an AI action in your workflow to write it, so the rep only has to review and send.
+  </Accordion>
+
+  <Accordion title="Enroll contacts in sequences">
+    Add an **Enroll in a sequence** action to put contacts at the account into a sales sequence that matches the signal. Pick the sequence and sending rep carefully, since this sends live emails.
+  </Accordion>
+
+  <Accordion title="Trigger marketing">
+    Add the account's contacts to a list or segment so marketing can reach them with targeted emails, ads, or event invites that match what the company is doing right now.
+  </Accordion>
+</AccordionGroup>
 
 ---
 
@@ -310,7 +336,7 @@ header "🐋 Morning Signal Brief — [Today's Date]"
 | --- | --- |
 | The fastest results with no setup | Workflow 1 (Claude \+ Apollo/Zoominfo/Other Contact Tool) — runs in a single chat |
 | Personalized collateral for enterprise deals | Workflow 2 (One-pagers) |
-| Tasks auto-created for reps in HubSpot | Workflow 3 (HubSpot webhook) |
+| Tasks, rep alerts, and automations in HubSpot | Workflow 3 (HubSpot webhook) |
 | Fully automated signal → outreach pipeline | Workflow 4 (Clay) |
 | A daily team briefing | Workflow 5 (Slack) |
 
