@@ -56,7 +56,29 @@ This is the fastest way to connect — no downloads, no config files, no termina
 
 ---
 
-## Setup: MCP (ChatGPT, Claude Desktop, other tools)
+## Setup: ChatGPT plugin
+
+WhiteWhale is a verified plugin in ChatGPT, so there's no MCP URL to paste.
+
+<Steps>
+  <Step title="Open the WhiteWhale plugin">
+    Log in to ChatGPT, then open the [WhiteWhale plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6ad28b55c15c8191a4230069721bc9f6). You can also search for **WhiteWhale** in **Plugins**.
+  </Step>
+  <Step title="Connect your account">
+    Press **Connect**, then log in to your WhiteWhale account and authorize the connection. No API key needed.
+  </Step>
+  <Step title="Start a new chat">
+    Ask WhiteWhale anything. Example:
+
+    ```text
+    Which of my WhiteWhale accounts have the strongest buying signals right now, and why?
+    ```
+  </Step>
+</Steps>
+
+---
+
+## Setup: MCP (Claude Desktop, other tools)
 
 For any MCP-compatible tool, the connection uses the same endpoint and OAuth flow.
 
@@ -68,7 +90,6 @@ https://app.getwhitewhale.com/mcp
 
 <Steps>
   <Step title="Open your AI tool's MCP settings">
-    - **ChatGPT:** Log in to ChatGPT → **Plugins** → **Add** → **Custom MCP Server** → input the MCP URL below. If you don't see Custom MCP Server, ask your ChatGPT admin to allow the MCP server.
     - **Claude Desktop:** Settings → Connectors → Add Custom Connector → Input MCP url below.
     - **Other tools:** Look for MCP, Plugins, or Integrations in settings
   </Step>
@@ -87,10 +108,10 @@ https://app.getwhitewhale.com/mcp
 
 ## If your company manages Claude or ChatGPT
 
-On company-managed Claude or ChatGPT accounts, an admin may need to allow custom connectors or MCP servers before you can add WhiteWhale. If the option is missing or blocked, send your admin the URL above and the official guide for your tool:
+On company-managed Claude or ChatGPT accounts, an admin may need to allow WhiteWhale before you can connect it. If the option is missing or blocked, send your admin the details for your tool:
 
-- **Claude:** [Get started with custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp)
-- **ChatGPT:** [Connecting custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+- **Claude:** The MCP URL `https://app.getwhitewhale.com/mcp` and the guide to [custom connectors using remote MCP](https://support.claude.com/en/articles/11175166-get-started-with-custom-connectors-using-remote-mcp).
+- **ChatGPT:** The [WhiteWhale plugin page](https://chatgpt.com/plugins/plugin_asdk_app_6ad28b55c15c8191a4230069721bc9f6). If you can't use the plugin, your admin can allow WhiteWhale as a custom MCP server instead, using the same MCP URL and the guide to [custom MCP servers in ChatGPT](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt).
 
 Until it's approved, you can still use **Copy signals** on any account and paste the data into your AI tool. See [Using WhiteWhale without the MCP](#using-whitewhale-without-the-mcp).
 
