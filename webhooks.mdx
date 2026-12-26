@@ -23,7 +23,7 @@ curl -X POST https://app.getwhitewhale.com/v1/set_webhook \
 One webhook URL per account. The same endpoint receives all event types.
 
 <Note>
-  Signal events are sent only for **monitored** accounts. Suggestions don't send signals to your webhook until you activate them.
+  Signal events are sent only for **monitored** accounts. Suggestions don't send signals to your webhook until you monitor them.
 </Note>
 
 ## Sending accounts manually
@@ -170,7 +170,7 @@ WhiteWhale sends two types of events.
 | Event | When it fires |
 | --- | --- |
 | `account.signal` | Daily, each morning when new signal matches are found on monitored accounts |
-| `account.upload` | Immediately when an account is uploaded or activated, and when Account Suggestions finishes pre-scoring |
+| `account.upload` | Immediately when an account is uploaded or you start monitoring a suggestion, and when Account Suggestions finishes pre-scoring |
 
 ---
 

@@ -7,78 +7,169 @@ These workflows show you how to connect WhiteWhale to your existing stack and au
 
 ---
 
-## Workflow 1: Signal → Contact Enrichment → Multi-Channel Sequence (Claude \+ Apollo/Zoominfo/Other Contact Tool)
+## Workflow 1: Automatically Work Your Accounts Every Morning (Claude, ChatGPT, etc.)
 
-**What it does:** When a signal fires, Claude automatically finds the right contacts at that account, enriches them with verified emails and phone numbers, and drafts a personalized multi-channel sequence — all from a single conversation.
+**What it does:** A scheduled AI task works your accounts before you start your day. Each morning it pulls your WhiteWhale signals and contacts, picks the best 5-7 accounts, drafts the emails in your inbox, builds your cold call list, and sends you a short recap. It keeps a tracker, so it works through your whole account list without repeating itself and tells you when a follow-up is due.
 
-**Tools needed:** WhiteWhale (Claude connector), Apollo (Claude connector) or Other Contact Data tool with Claude Integration
+You only review the drafts, hit send, and make the calls.
+
+WhiteWhale already includes [contacts](/contacts-overview) with emails and phone numbers for the accounts you monitor, so you don't need a separate contact data tool.
+
+**Tools needed:**
+
+- WhiteWhale MCP
+- An AI tool that can run scheduled tasks with your connectors, such as Claude
+- An email connector that can create drafts, such as Gmail
+- A place to save the tracker, such as Google Drive or a folder your AI tool can edit
+- Optional: your CRM connector, so it skips customers and open deals
 
 ### Setup
 
 <Steps>
-  <Step title="Connect WhiteWhale to Claude">
-    Go to Claude → **Settings** → **Connectors** → **Custom Connectors** → add `https://app.getwhitewhale.com/mcp`. When prompted, enter your API key and user email.
+  <Step title="Connect WhiteWhale to your AI tool">
+    Add `https://app.getwhitewhale.com/mcp` as a custom connector and log in to WhiteWhale when prompted. See [MCP setup](/mcp-claude-chat-gpt-etc) for the steps in each tool.
   </Step>
-  <Step title="Connect Apollo to Claude">
-    In Claude, go to **Settings** → **Connectors** → search for **Apollo.io** → click **Connect** and authorize via OAuth. No API key needed — it uses your Apollo account directly.
-
-    After connecting, go to **Connectors** → **Configure** beside Apollo.io and review permissions for each action.
+  <Step title="Check your contact titles">
+    In WhiteWhale, go to **Settings** → **Contacts** and put your most important buyer at the top of the list. These titles decide which contacts the task can see at each account.
+  </Step>
+  <Step title="Connect your email and tracker storage">
+    Turn on the connectors for your email and for Google Drive, or connect the folder where you want the tracker saved. Add your CRM if you use one.
+  </Step>
+  <Step title="Create the scheduled task">
+    In your AI tool, create a new scheduled task and set it to run every weekday at 7 AM. Fill in the brackets in the prompt below and paste it in as the task's instructions.
+  </Step>
+  <Step title="Run it once yourself">
+    Start the first run by hand and check the drafts, the tracker, and the recap. If your AI tool asks for permission to use a connector, allow it to read WhiteWhale, create drafts, and update the tracker, so the morning runs don't stop and wait for you.
   </Step>
 </Steps>
 
-### The workflow
+### The prompt
 
-Open a new Claude chat with both WhiteWhale and Apollo connectors enabled, then run through these prompts:
+```text expandable
+You are [YOUR NAME]'s morning prospecting assistant. I work at
+[COMPANY] ([WEBSITE]). We sell [PRODUCT] to [WHO YOU SELL TO] and
+help them [VALUE PROP]. My WhiteWhale user is [YOUR EMAIL].
 
-**Step 1 — Pull your hottest accounts**
+Every weekday morning, work my WhiteWhale accounts and give me a
+short action list: who to email (with drafts ready), who to call
+and why, and who needs a follow-up. Give me the best 5-7 accounts,
+not everything.
 
-```text
-Show me my top 10 WhiteWhale accounts by score that have had
-a signal fire in the last 7 days. For each one, show me the
-account name, score, and the Why Now summary.
+You are running unattended. Don't wait for my input. Never send an
+email or message, and never put anything on a calendar. Only
+create email drafts.
+
+STEP 1 - CHECK THE CONNECTION
+If the WhiteWhale tools are missing, the sign-in has expired, or I
+have no monitored accounts, stop. Don't draft anything. Make the
+recap one short message telling me what to fix, with this link:
+https://docs.getwhitewhale.com/mcp-claude-chat-gpt-etc
+
+STEP 2 - LOAD THE TRACKER
+Each run starts fresh, so progress lives in a file called "Morning
+Outreach Tracker" in my connected Google Drive or folder. Read it.
+If it doesn't exist, create it with these columns: account_id,
+company, date_worked, contacts_drafted, call_list, status,
+follow_up_due.
+An account in the tracker is done unless it has a new signal since
+its date_worked.
+
+STEP 3 - PICK TODAY'S 5-7 ACCOUNTS
+Pull all the monitored accounts I own, with their signals and
+dates. Keep paging until you have every account. Choose in this
+order:
+1. Accounts with a new signal in the last 3 days.
+2. The backlog: accounts not in the tracker yet, strongest and most
+   recent signals first.
+When the backlog is empty, only work new signals.
+
+STEP 4 - PICK THE CONTACTS
+Pull the WhiteWhale contacts for each account. Choose the 1-2
+people most likely to own the problem the signals point to.
+- Search my email for each contact. If I emailed them in the last
+  14 days, skip them and log "recently contacted".
+- If my CRM is connected, skip customers and open deals.
+- If an account has no contacts, list it in the recap. Never guess
+  a name, email, or phone number.
+
+STEP 5 - DRAFT THE EMAILS
+Create one draft per contact who has an email address, written as
+me, in 3-5 lines:
+- Open with "I think" and a specific claim about their business
+  based on the signals.
+- Say how we help with that exact problem.
+- End with a low-commitment offer, such as a 1-pager. Don't ask for
+  30 minutes.
+- Keep the subject line under 6 words. No "hope this finds you
+  well" or "just checking in".
+- Only use facts from WhiteWhale, my email, or this prompt. Never
+  make up customers or numbers.
+
+STEP 6 - BUILD THE CALL LIST
+Pick the 3-5 best people to call from the contacts who have a phone
+number. For each one, give me the name, title, company, phone, why
+to call now, a one-line opener, and one question to ask.
+
+STEP 7 - FOLLOW UP
+Find the accounts in the tracker whose follow_up_due is today or
+earlier, and search my email for a reply.
+- No reply: draft one short second email with a new angle, then
+  clear follow_up_due.
+- They replied and I haven't answered: don't draft. Flag it as
+  "needs your reply".
+- We're already talking: leave it alone and clear follow_up_due.
+
+STEP 8 - UPDATE THE TRACKER
+Add or update a row for every account you touched. For accounts you
+emailed for the first time, set follow_up_due to 30 days from today.
+Never erase existing rows. If you can't save the tracker, say so at
+the top of the recap.
+
+STEP 9 - SEND MY RECAP
+Keep it short enough to act on in 2 minutes:
+1. My top 5 actions today, in order
+2. The call list, as a table
+3. Drafts ready: contact, company, and the signal used
+4. Follow-ups due, and anyone who needs my reply
+5. How many accounts are left in the backlog, plus any errors
+If there is nothing new and the backlog is empty, just say "No new
+signals today. Nothing drafted."
 ```
 
-**Step 2 — Pick an account and find contacts**
+### What happens each morning
+
+1. The task runs at 7 AM. Fresh signals come first, then it works through accounts you haven't reached yet.
+2. The drafts are waiting in your inbox. Read each one, edit it, and send it.
+3. Your recap has the call list, with a reason to call and an opener for each person:
+
+| Contact | Phone | Why you're calling | Opener |
+| --- | --- | --- | --- |
+| Dana Lee, CRO at Acme Corp | 555-0142 | New CRO, recent Series B | "I think ramping new reps is about to be your biggest pipeline problem." |
+| Sam Ortiz, VP Sales at Globex Industries | 555-0178 | Consolidating sales tools after two acquisitions | "I think your two new teams are still working out of different tools." |
+
+### Optional: keep your account list full
+
+To have the task replace finished accounts with new ones, add this step to the end of the prompt:
 
 ```text
-For [COMPANY NAME], search Apollo for the following people:
-- VP Sales, CRO, or Head of Revenue
-- VP Marketing or Head of Demand Gen
-- Head of RevOps or Sales Operations
-
-Only include people based in the United States. Grab their emails and phone numbers.
-```
-
-**Step 3 — Draft a personalized sequence**
-
-```text
-Using the WhiteWhale Why Now summary for [COMPANY] and the
-contact details you just found, write a 3-step outbound sequence
-for [CONTACT NAME], [TITLE]:
-
-Step 1: LinkedIn connection request (under 300 characters)
-Step 2: Email (use the I noticed / I bet / here's how we help
-/ lead magnet framework)
-Step 3: Follow-up email 3 days later (short, reference the
-first email)
-
-We sell [YOUR PRODUCT] that helps companies [YOUR VALUE PROP].
-Use the specific signals — don't be generic.
-```
-
-**Step 4 — Add to Apollo sequence (optional)**
-
-```text
-Create these contacts in Apollo and add them to the
-[SEQUENCE NAME] sequence using my [EMAIL ACCOUNT] sending account.
+STEP 10 - KEEP THE PIPELINE FULL
+Do this before you update the tracker and send the recap.
+- If fewer than 25 monitored accounts are left to work, look at my
+  WhiteWhale suggestions. Monitor the ones with the strongest
+  signals, up to [NUMBER] a day and never more than my remaining
+  credits.
+- If I'm out of credits, archive only accounts that got a follow-up,
+  never replied, and have no new signals since. Never archive more
+  than [NUMBER] a day.
+- Log every change in the tracker and list it in the recap.
 ```
 
 <Warning>
-  Adding contacts to an Apollo sequence can trigger live outbound depending on your sequence settings. Always confirm the sequence name, sending account, and volume before approving.
+  Monitoring a suggestion uses a credit. Leave this step out if you want to choose new accounts yourself.
 </Warning>
 
 <Tip>
-  You can also use ZoomInfo's MCP connector instead of Apollo for contact enrichment. The workflow is the same — connect ZoomInfo in Claude's Connectors settings, then swap the Apollo search and enrich prompts for ZoomInfo equivalents.
+  Paste 2-3 emails that have booked meetings for you into the prompt so the drafts sound like you. For more on what to say, see the [Outreach Framework](/best-outreach-we-ve-seen). Check your call list against your do-not-call rules before you dial.
 </Tip>
 
 ---
@@ -334,7 +425,7 @@ header "🐋 Morning Signal Brief — [Today's Date]"
 
 | If you want... | Start with... |
 | --- | --- |
-| The fastest results with no setup | Workflow 1 (Claude \+ Apollo/Zoominfo/Other Contact Tool) — runs in a single chat |
+| Emails drafted and a call list built for you every morning | Workflow 1 (scheduled AI task) |
 | Personalized collateral for enterprise deals | Workflow 2 (One-pagers) |
 | Tasks, rep alerts, and automations in HubSpot | Workflow 3 (HubSpot webhook) |
 | Fully automated signal → outreach pipeline | Workflow 4 (Clay) |
